@@ -61,7 +61,7 @@ final readonly class FromStringHandler implements FunctionOverloadHandlerInterfa
             $negate = ($matches[1] ?? '+') === '-' ? true : false;
             $hours = (int) ($matches[2] ?? 0);
             $minutes = (int) ($matches[3] ?? 0);
-            $secondsWithFraction = (float) ($matches[4] ?? 0.0); // @mago-expect analysis:invalid-type-cast (we know it's a valid float)
+            $secondsWithFraction = (float) ($matches[4] ?? 0.0);
             $milliseconds = (int) ($matches[5] ?? 0);
             $microseconds = (int) ($matches[6] ?? 0);
             $nanoseconds = (int) ($matches[7] ?? 0);

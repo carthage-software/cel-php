@@ -533,7 +533,7 @@ final class Parser implements ParserInterface
                 $token->value,
                 $token->span,
             ),
-            TokenKind::LiteralFloat => new FloatLiteralExpression((float) $token->value, $token->value, $token->span), // @mago-expect analysis:invalid-type-cast
+            TokenKind::LiteralFloat => new FloatLiteralExpression((float) $token->value, $token->value, $token->span),
             TokenKind::LiteralString => $this->parseStringLiteral($token),
             TokenKind::BytesSequence => $this->parseBytesLiteral($token),
             TokenKind::True => new BoolLiteralExpression(true, $token->value, $token->span),

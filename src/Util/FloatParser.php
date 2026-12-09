@@ -27,6 +27,6 @@ final readonly class FloatParser
             return null;
         }
 
-        return (float) $value; // @mago-expect analysis:invalid-type-cast (validated as numeric above)
+        return (float) $value;
     }
 }

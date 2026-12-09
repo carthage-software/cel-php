@@ -15,6 +15,7 @@ use Cel\Value\Value;
 use Override;
 
 use function sprintf;
+use function is_nan;
 
 use const INF;
 use const NAN;
@@ -42,7 +43,7 @@ final readonly class FromFloatHandler implements FunctionOverloadHandlerInterfac
         $value = ArgumentsUtil::get($arguments, 0, FloatValue::class);
         $floatValue = $value->value;
 
-        if ($floatValue < 0.0 || INF === $floatValue || NAN === $floatValue || $floatValue > (float) PHP_INT_MAX) {
+        if ($floatValue < 0.0 || INF === $floatValue || is_nan($floatValue) || $floatValue > (float) PHP_INT_MAX) {
             throw new OverflowException(
                 sprintf('Float value %f overflows unsigned integer', $floatValue),
                 $call->getSpan(),

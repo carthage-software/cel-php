@@ -140,7 +140,6 @@ final readonly class NumericComparator
             return 1;
         }
 
-        // @mago-expect analysis:invalid-type-cast - `$u` is always a numeric string.
         return self::compareDouble($d, (float) $u);
     }
 
