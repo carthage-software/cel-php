@@ -14,11 +14,10 @@ use Cel\Value\UnsignedIntegerValue;
 use Cel\Value\Value;
 use Override;
 
-use function sprintf;
 use function is_nan;
+use function sprintf;
 
 use const INF;
-use const NAN;
 use const PHP_INT_MAX;
 
 /**
