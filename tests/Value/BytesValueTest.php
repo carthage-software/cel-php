@@ -64,6 +64,8 @@ final class BytesValueTest extends TestCase
 
         static::assertTrue($val1->isLessThan($val2));
         static::assertFalse($val2->isLessThan($val1));
+        static::assertTrue(new BytesValue('10')->isLessThan(new BytesValue('9')));
+        static::assertFalse(new BytesValue('a')->isLessThan(new BytesValue('a')));
     }
 
     public function testIsLessThanWithNonBytesThrowsException(): void
@@ -82,6 +84,8 @@ final class BytesValueTest extends TestCase
 
         static::assertTrue($val1->isGreaterThan($val2));
         static::assertFalse($val2->isGreaterThan($val1));
+        static::assertTrue(new BytesValue('9')->isGreaterThan(new BytesValue('10')));
+        static::assertFalse(new BytesValue('a')->isGreaterThan(new BytesValue('a')));
     }
 
     public function testIsGreaterThanWithNonBytesThrowsException(): void

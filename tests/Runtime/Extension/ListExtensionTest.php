@@ -76,6 +76,11 @@ final class ListExtensionTest extends RuntimeTestCase
             [],
             new ListValue([new StringValue('a'), new StringValue('b'), new StringValue('c')]),
         ];
+        yield 'Lists sort: numeric strings' => [
+            'sort(["9", "10", "1e3"])',
+            [],
+            new ListValue([new StringValue('10'), new StringValue('1e3'), new StringValue('9')]),
+        ];
         yield 'Lists sort: empty list' => ['sort([])', [], new ListValue([])];
         yield 'Lists sort: already sorted' => [
             'sort([1, 2, 3])',

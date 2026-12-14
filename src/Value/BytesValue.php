@@ -7,6 +7,8 @@ namespace Cel\Value;
 use Cel\Exception\UnsupportedOperationException;
 use Override;
 
+use function strcmp;
+
 /**
  * Represents a bytes value.
  *
@@ -43,7 +45,7 @@ final readonly class BytesValue extends Value
             throw UnsupportedOperationException::forComparison($this, $other);
         }
 
-        return $this->value > $other->value;
+        return strcmp($this->value, $other->value) > 0;
     }
 
     #[Override]
@@ -53,7 +55,7 @@ final readonly class BytesValue extends Value
             throw UnsupportedOperationException::forComparison($this, $other);
         }
 
-        return $this->value < $other->value;
+        return strcmp($this->value, $other->value) < 0;
     }
 
     #[Override]

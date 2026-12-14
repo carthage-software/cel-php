@@ -64,6 +64,8 @@ final class StringValueTest extends TestCase
 
         static::assertTrue($val1->isLessThan($val2));
         static::assertFalse($val2->isLessThan($val1));
+        static::assertTrue(new StringValue('10')->isLessThan(new StringValue('9')));
+        static::assertFalse(new StringValue('a')->isLessThan(new StringValue('a')));
     }
 
     public function testIsLessThanWithNonStringThrowsException(): void
@@ -82,6 +84,8 @@ final class StringValueTest extends TestCase
 
         static::assertTrue($val1->isGreaterThan($val2));
         static::assertFalse($val2->isGreaterThan($val1));
+        static::assertTrue(new StringValue('9')->isGreaterThan(new StringValue('10')));
+        static::assertFalse(new StringValue('a')->isGreaterThan(new StringValue('a')));
     }
 
     public function testIsGreaterThanWithNonStringThrowsException(): void

@@ -90,6 +90,10 @@ final class CoreExtensionTest extends RuntimeTestCase
             [],
             new BooleanValue(true),
         ];
+        yield 'Core compare: numeric strings by code point' => ['"10" < "9"', [], new BooleanValue(true)];
+        yield 'Core compare: exponent strings by code point' => ['"1e3" < "200"', [], new BooleanValue(true)];
+        yield 'Core compare: numeric strings greater or equal' => ['"9" >= "10"', [], new BooleanValue(true)];
+        yield 'Core compare: numeric bytes by byte value' => ['b"10" < b"9"', [], new BooleanValue(true)];
 
         yield from self::provideWellKnownTypeCases();
 
